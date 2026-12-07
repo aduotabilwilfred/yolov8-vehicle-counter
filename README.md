@@ -3,10 +3,6 @@
 A high-accuracy vehicle monitoring and counting system using YOLOv8 for detection and the SORT algorithm for tracking.
 
 
-https://github.com/user-attachments/assets/ce78709b-e72f-4531-b596-0e32b68bb7e6
-
-
-
 ## Features
 - **Slanted Trigger Line**: Dynamically calculated crossing line that matches camera perspective.
 - **Robust Crossing Logic**: Uses bottom-center (tire level) tracking and transition-based detection to ensure no vehicle is missed, even at high speeds.
