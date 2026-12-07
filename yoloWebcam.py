@@ -5,14 +5,16 @@ import numpy as np
 from sort import *
 from ultralytics import YOLO
 
-# Configuration
 VIDEO_PATH = "./videos/188613-883402208_tiny.mp4"
+OUTPUT_PATH = "./videos/output.mp4"
 MASK_PATH = "./videos/mask.png"
 MODEL_PATH = "Weights/yolov8n.pt"
 CLASSES_TO_DETECT = ["car", "truck", "bus"]
 
-# Initialization
+
 cap = cv2.VideoCapture(VIDEO_PATH)
+fps = cap.get(cv2.CAP_PROP_FPS) or 30
+out = None
 model = YOLO(MODEL_PATH)
 tracker = Sort(max_age=30, min_hits=3, iou_threshold=0.3)
 mask = cv2.imread(MASK_PATH)
@@ -30,6 +32,12 @@ while True:
     # Initialize dynamic limits once
     if line_params is None:
         h, w = img.shape[:2]
+        out = cv2.VideoWriter(
+            OUTPUT_PATH,
+            cv2.VideoWriter_fourcc(*"mp4v"),
+            fps,
+            (w, h),
+        )
         y_left = int(h * 0.75)
         y_right = int(h * 0.50)
         line_params = [y_left, y_right, w, h]
@@ -107,12 +115,17 @@ while True:
                           scale=1, thickness=1, offset=3)
 
     # UI: Total Count Display
-    cvzone.putTextRect(img, f' Total Vehicles: {len(totalCount)} ', (50, 50), 
-                      scale=2, thickness=2, offset=10, colorR=(0, 0, 0))
+    cvzone.putTextRect(img, f' Total Vehicles: {len(totalCount)} ', (15, 30), 
+                      scale=1, thickness=1, offset=5, colorR=(0, 0, 0))
+
+    if out is not None:
+        out.write(img)
 
     cv2.imshow("Traffic Monitoring & Counting", img)
     if cv2.waitKey(1) & 0xFF == ord('q'):
         break
 
 cap.release()
+if out is not None:
+    out.release()
 cv2.destroyAllWindows()

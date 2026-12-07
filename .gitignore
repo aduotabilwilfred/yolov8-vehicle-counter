@@ -3,7 +3,7 @@ __pycache__/
 *$py.class
 .venv/
 venv/
-# Weights are usually large, but user agreed to include yolov8n.pt specifically
+
 !yolov8n.pt
 !188613-883402208_tiny.mp4
 !mask.png
